@@ -13,7 +13,5 @@ RUN npm install -g @modelcontextprotocol/server-everything
 
 COPY --from=builder /app/target/release/argos /usr/local/bin/argos
 
-RUN mkdir -p /etc/argos && \
-    printf 'workspace = "/tmp"\ncommand = "mcp-server-everything"\nargs = []\n' > /etc/argos/argos.toml
-
-ENTRYPOINT ["argos", "--config", "/etc/argos/argos.toml"]
+# Run Argos wrapping the dummy MCP server using your actual `--workspace ... -- <cmd>` syntax
+ENTRYPOINT ["argos", "--workspace", "/tmp", "--", "mcp-server-everything"]
